@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Subject</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        form { max-width: 500px; }
+        input { display: block; width: 100%; box-sizing: border-box;
+                padding: 10px; margin: 10px 0; }
+        button { padding: 10px 16px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <h1>Edit Subject</h1>
+
+    <form action="/admin/subjects/edit" method="POST">
+        <input type="hidden" name="id" value="{{.ID}}">
+
+        <label>Subject Code</label>
+        <input type="text" name="subject_code"
+               value="{{.SubjectCode}}" required>
+
+        <label>Subject Name</label>
+        <input type="text" name="subject_name"
+               value="{{.SubjectName}}" required>
+
+        <label>Class Name</label>
+        <input type="text" name="class_name"
+               value="{{.ClassName}}" required>
+
+        <label>Teacher Name</label>
+        <input type="text" name="teacher_name"
+               value="{{.TeacherName}}" required>
+
+        <button type="submit">Update Subject</button>
+        <a href="/admin/subjects">Cancel</a>
+    </form>
+
+</body>
+</html>

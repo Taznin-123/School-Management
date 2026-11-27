@@ -1,0 +1,14 @@
+Teacher Feature Integration (incremental release)
+
+Implemented teacher pages: My Classes, Students, Attendance, Assignments, Exams & Results, Study Materials, Routine, Notices, Leave Requests, Performance, Profile, Messages.
+
+Existing admin-owned tables are read for classes, students, subjects, routines and notices. Teacher data entry creates new SQLite tables automatically at startup for attendance, marks, assignments, materials, leave requests and messages.
+
+IMPORTANT LIMITATIONS:
+- Teacher assignment is inferred by exact teacher NAME in Admin Subjects and Routines, not a stable teacher ID. If Admin renames a teacher, update Subjects/Routines teacher names to match.
+- Admin review/approval UI for leave requests, messaging and marks publication is not implemented in this release.
+- The dashboard's existing overview cards are retained; sidebar and shortcut links now open feature pages.
+- No full browser end-to-end testing was possible here. Run go build ./... locally with the Go version required by go.mod.
+- Keep a backup of school.db before running the updated code. Do not use demo admin credentials on a public deployment.
+
+How to run: open school_management folder (containing go.mod); go build ./... ; go run . ; visit http://localhost:8080

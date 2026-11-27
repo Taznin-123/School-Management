@@ -1,0 +1,123 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+
+        <h2>School MS</h2>
+
+        <a href="/admin/dashboard">Dashboard</a>
+        <a href="/admin/students">Students</a>
+        
+
+<a href="/admin/teachers">Teachers</a>
+<a href="/admin/classes">Classes</a>
+<a href="/admin/subjects">Subjects</a>
+<a href="/admin/routines">Routine</a>
+<a href="/admin/notices">Notices</a>
+<a href="/admin/reports">Reports</a>
+
+        <a href="#">Teachers</a>
+        <a href="#">Classes</a>
+        <a href="#">Subjects</a>
+        <a href="#">Routine</a>
+        <a href="#">Notices</a>
+        <a href="#">Reports</a>
+
+        <a href="/" class="logout">Logout</a>
+
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+
+        <!-- Topbar -->
+        <div class="topbar">
+            <h1>Admin Dashboard</h1>
+
+            <div class="admin">
+                👤 Admin
+            </div>
+        </div>
+
+        <!-- Welcome Section -->
+        <div class="welcome">
+            <h2>Welcome, Admin!</h2>
+            <p>Manage your school from here.</p>
+        </div>
+
+        <!-- Dashboard Cards -->
+        <div class="cards">
+
+            <div class="card">
+                <h3>Total Students</h3>
+                <p>{{.TotalStudents}}</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Teachers</h3>
+                <p>35</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Classes</h3>
+                <p>12</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Parents</h3>
+                <p>380</p>
+            </div>
+
+        </div>
+
+        <!-- Recent Notices -->
+        <div class="section">
+
+            <h2>Recent Notices</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Mid Term Examination</td>
+                        <td>10 Oct 2026</td>
+                        <td>Published</td>
+                    </tr>
+
+                    <tr>
+                        <td>School Holiday</td>
+                        <td>15 Oct 2026</td>
+                        <td>Published</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Reports</title>
+    <link rel="stylesheet" href="/static/style.css">
+
+    <style>
+        .reports-container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .reports-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .report-card {
+            background: #ffffff;
+            border: 1px solid #e0e5ed;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+        }
+
+        .report-card h3 {
+            color: #475569;
+            font-size: 16px;
+            margin-top: 0;
+        }
+
+        .report-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #243b64;
+            margin-bottom: 0;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            color: #2463a6;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="reports-container">
+        <h1>Reports Management</h1>
+        <p>Overview of school records from the database.</p>
+
+        <div class="reports-grid">
+            <div class="report-card">
+                <h3>Total Students</h3>
+                <p class="report-number">{{.TotalStudents}}</p>
+            </div>
+
+            <div class="report-card">
+                <h3>Total Teachers</h3>
+                <p class="report-number">{{.TotalTeachers}}</p>
+            </div>
+
+            <div class="report-card">
+                <h3>Total Classes</h3>
+                <p class="report-number">{{.TotalClasses}}</p>
+            </div>
+
+            <div class="report-card">
+                <h3>Total Subjects</h3>
+                <p class="report-number">{{.TotalSubjects}}</p>
+            </div>
+
+            <div class="report-card">
+                <h3>Total Routines</h3>
+                <p class="report-number">{{.TotalRoutines}}</p>
+            </div>
+
+            <div class="report-card">
+                <h3>Total Notices</h3>
+                <p class="report-number">{{.TotalNotices}}</p>
+            </div>
+
+            <div class="report-card">
+                <h3>Published Notices</h3>
+                <p class="report-number">{{.PublishedNotices}}</p>
+            </div>
+        </div>
+
+        <a class="back-link" href="/admin/dashboard">
+            &larr; Back to Dashboard
+        </a>
+    </div>
+</body>
+</html>

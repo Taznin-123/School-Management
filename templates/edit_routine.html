@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Routine</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        form { max-width: 500px; }
+        input, select {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px;
+            margin: 8px 0 15px;
+        }
+        button { padding: 10px 16px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Edit Routine</h1>
+
+    <form action="/admin/routines/edit" method="POST">
+        <input type="hidden" name="id" value="{{.ID}}">
+
+        <label>Class Name</label>
+        <input type="text" name="class_name"
+               value="{{.ClassName}}" required>
+
+        <label>Day</label>
+        <select name="day" required>
+            <option value="Sunday" {{if eq .Day "Sunday"}}selected{{end}}>Sunday</option>
+            <option value="Monday" {{if eq .Day "Monday"}}selected{{end}}>Monday</option>
+            <option value="Tuesday" {{if eq .Day "Tuesday"}}selected{{end}}>Tuesday</option>
+            <option value="Wednesday" {{if eq .Day "Wednesday"}}selected{{end}}>Wednesday</option>
+            <option value="Thursday" {{if eq .Day "Thursday"}}selected{{end}}>Thursday</option>
+            <option value="Friday" {{if eq .Day "Friday"}}selected{{end}}>Friday</option>
+            <option value="Saturday" {{if eq .Day "Saturday"}}selected{{end}}>Saturday</option>
+        </select>
+
+        <label>Subject</label>
+        <input type="text" name="subject_name"
+               value="{{.SubjectName}}" required>
+
+        <label>Teacher Name</label>
+        <input type="text" name="teacher_name"
+               value="{{.TeacherName}}" required>
+
+        <label>Start Time</label>
+        <input type="time" name="start_time"
+               value="{{.StartTime}}" required>
+
+        <label>End Time</label>
+        <input type="time" name="end_time"
+               value="{{.EndTime}}" required>
+
+        <button type="submit">Update Routine</button>
+        <a href="/admin/routines">Cancel</a>
+    </form>
+</body>
+</html>

@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Notice</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>Edit Notice</h1>
+
+    <form action="/admin/notices/edit" method="POST">
+        <input type="hidden" name="id" value="{{.ID}}">
+
+        <label>Notice Title</label>
+        <input type="text" name="title"
+               value="{{.Title}}" required>
+
+        <label>Notice Message</label>
+        <textarea name="message" required>{{.Message}}</textarea>
+
+        <label>Notice Date</label>
+        <input type="date" name="notice_date"
+               value="{{.NoticeDate}}" required>
+
+        <label>Status</label>
+        <select name="status">
+            <option value="Published"
+                {{if eq .Status "Published"}}selected{{end}}>
+                Published
+            </option>
+            <option value="Draft"
+                {{if eq .Status "Draft"}}selected{{end}}>
+                Draft
+            </option>
+        </select>
+
+        <button type="submit">Update Notice</button>
+    </form>
+
+    <p><a href="/admin/notices">Back to Notices</a></p>
+</body>
+</html>

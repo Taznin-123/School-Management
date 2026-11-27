@@ -1,0 +1,300 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard | School Management</title>
+    <link rel="stylesheet" href="/teacher/static/css/teacher-dashboard.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">🏫</div>
+            <div>School<br>Management</div>
+        </div>
+
+        <p class="menu-title">TEACHER PANEL</p>
+
+        <nav class="nav">
+            <a href="/teacher/dashboard" class="active">⌂ <span>Dashboard</span></a>
+            <a href="/teacher/features/classes">▤ <span>My Classes</span></a>
+            <a href="/teacher/features/students">♟ <span>Students</span></a>
+            <a href="/teacher/features/attendance">☑ <span>Attendance</span></a>
+            <a href="/teacher/features/assignments">▣ <span>Assignments</span></a>
+            <a href="/teacher/features/marks">▥ <span>Exams & Results</span></a>
+            <a href="/teacher/features/materials">▰ <span>Study Materials</span></a>
+            <a href="/teacher/features/routine">▦ <span>Routine</span></a>
+            <a href="/teacher/features/notices">♧ <span>Notices</span></a>
+            <a href="/teacher/features/leave">▤ <span>Leave Requests</span></a>
+            <a href="/teacher/features/performance">▥ <span>Performance</span></a>
+            <a href="/teacher/features/profile">◉ <span>Profile</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="/teacher/change-password">⚙ <span>Settings / Change Password</span></a>
+            
+<form action="/teacher/logout" method="POST" class="logout-form">
+    <button type="submit" class="logout-button">
+        ↪ <span>Logout</span>
+    </button>
+</form>
+
+        </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+
+        <header class="topbar">
+            <div class="search-box">
+                <span>⌕</span>
+                <input type="search" placeholder="Search students, classes, notices...">
+            </div>
+            <div class="top-profile">
+                <span class="notification">♧</span>
+                <div class="avatar">{{.Initials}}</div>
+<div>
+    <strong>{{.Name}}</strong>
+    <small>Teacher</small>
+</div>
+            </div>
+        </header>
+
+        <div class="dashboard-grid">
+
+            <div class="left-content">
+
+                <!-- Welcome -->
+<section class="welcome-banner">
+    <div>
+        <p>Welcome back,</p>
+        <h1>{{.Name}} 👋</h1>
+        <span>Good teachers inspire, guide and create a brighter future.</span>
+    </div>
+    <div class="welcome-art">📚 ✏️</div>
+</section>
+
+                <!-- Statistics -->
+                <section class="stats">
+                    <div class="stat blue">
+                        <div class="stat-icon">📘</div>
+                        <div>
+                            <p>Total Classes</p>
+                            <h2>0</h2>
+                            <small>Assigned classes</small>
+                        </div>
+                    </div>
+                    <div class="stat green">
+                        <div class="stat-icon">👥</div>
+                        <div>
+                            <p>Total Students</p>
+                            <h2>0</h2>
+                            <small>Across your classes</small>
+                        </div>
+                    </div>
+                    <div class="stat orange">
+                        <div class="stat-icon">📄</div>
+                        <div>
+                            <p>Pending Assignments</p>
+                            <h2>0</h2>
+                            <small>Need to review</small>
+                        </div>
+                    </div>
+                    <div class="stat pink">
+                        <div class="stat-icon">📅</div>
+                        <div>
+                            <p>Today's Classes</p>
+                            <h2>0</h2>
+                            <small>Scheduled today</small>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Classes and Actions -->
+                <section class="two-columns">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3>📅 Today's Classes</h3>
+                            <a href="/teacher/features/routine">View Routine →</a>
+                        </div>
+                        <div class="empty-state">
+                            <div>🗓️</div>
+                            <p>No classes scheduled for today.</p>
+                            <small>Your assigned classes will appear here.</small>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3>⚡ Quick Actions</h3>
+                        </div>
+                        <div class="quick-actions">
+                            <button data-feature="Take Attendance" data-url="/teacher/features/attendance">
+                                <span>👥</span>
+                                <strong>Take Attendance</strong>
+                                <small>Mark today's attendance</small>
+                            </button>
+                            <button data-feature="Create Assignment">
+                                <span>📄</span>
+                                <strong>Create Assignment</strong>
+                                <small>Give new assignment</small>
+                            </button>
+                            <button data-feature="Upload Materials">
+                                <span>📁</span>
+                                <strong>Upload Materials</strong>
+                                <small>Share study resources</small>
+                            </button>
+                            <button data-feature="Enter Marks" data-url="/teacher/features/marks">
+                                <span>📊</span>
+                                <strong>Enter Marks</strong>
+                                <small>Add exam results</small>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Activity and Deadlines -->
+                <section class="two-columns">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3>🕒 Recent Activities</h3>
+                            <a href="#" data-feature="Activities">View All →</a>
+                        </div>
+                        <div class="empty-state compact">
+                            <p>No recent activities yet.</p>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3>📋 Upcoming Deadlines</h3>
+                            <a href="#" data-feature="Deadlines">View All →</a>
+                        </div>
+                        <div class="empty-state compact">
+                            <p>No upcoming deadlines.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Column -->
+            <aside class="right-content">
+
+                <section class="panel calendar-panel">
+                    <div class="panel-header">
+                        <h3 id="calendarTitle">Calendar</h3>
+                        <div class="calendar-controls">
+                            <button id="prevMonth" aria-label="Previous month">‹</button>
+                            <button id="nextMonth" aria-label="Next month">›</button>
+                        </div>
+                    </div>
+                    <div class="calendar-weekdays">
+                        <span>Sun</span><span>Mon</span><span>Tue</span>
+                        <span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                    </div>
+                    <div id="calendarDays" class="calendar-days"></div>
+                </section>
+
+                <section class="panel">
+                    <div class="panel-header">
+                        <h3>🔔 Recent Notices</h3>
+                        <a href="/teacher/features/notices">View All →</a>
+                    </div>
+                    <div class="empty-state compact">
+                        <p>No notices available yet.</p>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <div class="panel-header">
+                        <h3>👤 My Profile</h3>
+                        <a href="/teacher/features/profile">View Profile →</a>
+                    </div>
+                    <div class="profile-details">
+    <div class="profile-avatar">{{.Initials}}</div>
+    <strong>{{.Name}}</strong>
+    <small>Teacher</small>
+    <p>✉ {{.Email}}</p>
+    <p>🏫 School Management</p>
+</div>
+                </section>
+            </aside>
+
+        </div>
+
+        <div id="featureMessage" class="feature-message" role="status"></div>
+
+    </main>
+</div>
+
+<script>
+    document.querySelectorAll("[data-feature]").forEach(element => {
+        element.addEventListener("click", event => {
+            event.preventDefault();
+            const feature = element.dataset.feature;
+            const url = element.dataset.url;
+            if (url) { window.location.href = url; return; }
+            document.getElementById("featureMessage").textContent = feature + " is not available yet.";
+        });
+    });
+
+    let displayedMonth = new Date();
+    displayedMonth.setDate(1);
+
+    function renderCalendar() {
+        const year = displayedMonth.getFullYear();
+        const month = displayedMonth.getMonth();
+
+        document.getElementById("calendarTitle").textContent =
+            displayedMonth.toLocaleString("en-US", {
+                month: "long",
+                year: "numeric"
+            });
+
+        const calendar = document.getElementById("calendarDays");
+        calendar.innerHTML = "";
+
+        const firstDay = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const today = new Date();
+
+        for (let i = 0; i < firstDay; i++) {
+            calendar.appendChild(document.createElement("span"));
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+            const cell = document.createElement("span");
+            cell.textContent = day;
+
+            if (
+                day === today.getDate() &&
+                month === today.getMonth() &&
+                year === today.getFullYear()
+            ) {
+                cell.classList.add("today");
+            }
+
+            calendar.appendChild(cell);
+        }
+    }
+
+    document.getElementById("prevMonth").addEventListener("click", () => {
+        displayedMonth.setMonth(displayedMonth.getMonth() - 1);
+        renderCalendar();
+    });
+
+    document.getElementById("nextMonth").addEventListener("click", () => {
+        displayedMonth.setMonth(displayedMonth.getMonth() + 1);
+        renderCalendar();
+    });
+
+    renderCalendar();
+</script>
+
+</body>
+</html>

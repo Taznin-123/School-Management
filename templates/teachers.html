@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Teachers</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Teacher Management</h1>
+
+        <nav>
+            <a href="/admin/dashboard">Dashboard</a> |
+            <a href="/admin/students">Students</a> |
+            <a href="/admin/teachers">Teachers</a>
+        </nav>
+
+        <hr>
+
+        <h2>Add New Teacher</h2>
+
+        <form action="/admin/teachers/add" method="POST">
+            <label>Teacher ID:</label>
+            <input type="text" name="teacher_id"
+                   placeholder="Enter Teacher ID" required>
+
+            <label>Name:</label>
+            <input type="text" name="name"
+                   placeholder="Enter Teacher Name" required>
+
+            <label>Email:</label>
+            <input type="email" name="email"
+                   placeholder="Enter Email" required>
+                   <label>Password:</label>
+<input type="password" name="password"
+       placeholder="Enter Teacher Password"
+       minlength="8"
+       required>
+
+            <label>Phone:</label>
+            <input type="text" name="phone"
+                   placeholder="Enter Phone Number">
+
+            <label>Subject:</label>
+            <input type="text" name="subject"
+                   placeholder="Enter Subject">
+
+            <button type="submit">Add Teacher</button>
+        </form>
+
+        <hr>
+
+        <h2>Teacher List</h2>
+
+        <table border="1" cellpadding="10" cellspacing="0">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Teacher ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Subject</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {{range .}}
+                <tr>
+                    <td>{{.ID}}</td>
+                    <td>{{.TeacherID}}</td>
+                    <td>{{.Name}}</td>
+                    <td>{{.Email}}</td>
+                    <td>{{.Phone}}</td>
+                    <td>{{.Subject}}</td>
+                    <td>
+                        <a href="/admin/teachers/edit-page?id={{.ID}}">
+                            Edit
+                        </a>
+
+                        <form action="/admin/teachers/delete"
+                              method="POST"
+                              style="display:inline;">
+                            <input type="hidden" name="teacher_id"
+                                   value="{{.ID}}">
+                            <button type="submit">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {{else}}
+                <tr>
+                    <td colspan="7">No teachers added yet.</td>
+                </tr>
+                {{end}}
+            </tbody>
+        </table>
+
+        <br>
+        <a href="/admin/dashboard">Back to Dashboard</a>
+    </div>
+
+</body>
+</html>

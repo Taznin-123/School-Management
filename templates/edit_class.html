@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Class</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>Edit Class</h1>
+
+    <form action="/admin/classes/edit" method="POST">
+        <input type="hidden" name="id" value="{{.ID}}">
+
+        <p>
+            <label>Class Name:</label>
+            <input type="text" name="class_name"
+                   value="{{.ClassName}}" required>
+        </p>
+
+        <p>
+            <label>Section:</label>
+            <input type="text" name="section"
+                   value="{{.Section}}" required>
+        </p>
+
+        <p>
+            <label>Room Number:</label>
+            <input type="text" name="room_number"
+                   value="{{.RoomNumber}}" required>
+        </p>
+
+        <button type="submit">Update Class</button>
+    </form>
+
+    <p><a href="/admin/classes">Back to Classes</a></p>
+</body>
+</html>

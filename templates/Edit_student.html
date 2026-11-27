@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Student</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>School MS</h2>
+        <a href="/admin/dashboard">Dashboard</a>
+        <a href="/admin/students">Students</a>
+        <a href="/">Logout</a>
+    </div>
+
+    <div class="main">
+        <div class="topbar">
+            <h1>Edit Student</h1>
+            <div class="admin">👤 Admin</div>
+        </div>
+
+        <div class="section">
+            <h2>Update Student Information</h2>
+
+            <form action="/admin/students/edit" method="POST">
+
+                <label>Student ID</label>
+                <input type="text" value="{{.ID}}" readonly>
+                <input type="hidden" name="student_id" value="{{.ID}}">
+
+                <label>Student Name</label>
+                <input
+                    type="text"
+                    name="name"
+                    value="{{.Name}}"
+                    required
+                >
+
+                <label>Email</label>
+                <input
+                    type="email"
+                    name="email"
+                    value="{{.Email}}"
+                >
+
+                <label>Phone</label>
+                <input
+                    type="text"
+                    name="phone"
+                    value="{{.Phone}}"
+                >
+
+                <label>Class</label>
+                <select name="class" required>
+                    <option value="Class 6" {{if eq .Class "Class 6"}}selected{{end}}>Class 6</option>
+                    <option value="Class 7" {{if eq .Class "Class 7"}}selected{{end}}>Class 7</option>
+                    <option value="Class 8" {{if eq .Class "Class 8"}}selected{{end}}>Class 8</option>
+                    <option value="Class 9" {{if eq .Class "Class 9"}}selected{{end}}>Class 9</option>
+                    <option value="Class 10" {{if eq .Class "Class 10"}}selected{{end}}>Class 10</option>
+                </select>
+
+                <label>Section</label>
+                <select name="section" required>
+                    <option value="A" {{if eq .Section "A"}}selected{{end}}>A</option>
+                    <option value="B" {{if eq .Section "B"}}selected{{end}}>B</option>
+                    <option value="C" {{if eq .Section "C"}}selected{{end}}>C</option>
+                </select>
+
+                <button type="submit">Update Student</button>
+                <a href="/admin/students">Cancel</a>
+
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

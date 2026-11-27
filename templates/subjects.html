@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subjects Management</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        .form-box { max-width: 600px; margin-bottom: 30px; }
+        input { padding: 10px; margin: 6px 0; width: 100%; box-sizing: border-box; }
+        button, .edit-link {
+            padding: 8px 12px; cursor: pointer; margin: 3px;
+        }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background: #e8eef9; }
+    </style>
+</head>
+<body>
+
+    <h1>Subjects Management</h1>
+    <p><a href="/admin/dashboard">← Back to Dashboard</a></p>
+
+    <div class="form-box">
+        <h2>Add New Subject</h2>
+
+        <form action="/admin/subjects/add" method="POST">
+            <input type="text" name="subject_code"
+                   placeholder="Subject Code (e.g. CSE101)" required>
+
+            <input type="text" name="subject_name"
+                   placeholder="Subject Name" required>
+
+            <input type="text" name="class_name"
+                   placeholder="Class (e.g. Class 10)" required>
+
+            <input type="text" name="teacher_name"
+                   placeholder="Teacher Name" required>
+
+            <button type="submit">Add Subject</button>
+        </form>
+    </div>
+
+    <h2>All Subjects</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Code</th>
+                <th>Subject</th>
+                <th>Class</th>
+                <th>Teacher</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{range .}}
+            <tr>
+                <td>{{.SubjectCode}}</td>
+                <td>{{.SubjectName}}</td>
+                <td>{{.ClassName}}</td>
+                <td>{{.TeacherName}}</td>
+                <td>
+                    <a class="edit-link"
+                       href="/admin/subjects/edit-page?id={{.ID}}">
+                        Edit
+                    </a>
+
+                    <form action="/admin/subjects/delete" method="POST"
+                          style="display:inline"
+                          onsubmit="return confirm('Delete this subject?');">
+                        <input type="hidden" name="id" value="{{.ID}}">
+                        <button type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {{else}}
+            <tr>
+                <td colspan="5">No subjects added yet.</td>
+            </tr>
+            {{end}}
+        </tbody>
+    </table>
+
+</body>
+</html>

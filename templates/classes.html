@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Class Management</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>Class Management</h1>
+    <p><a href="/admin/dashboard">Back to Dashboard</a></p>
+
+    <h2>Add New Class</h2>
+
+    <form action="/admin/classes/add" method="POST">
+        <p>
+            <label>Class Name:</label>
+            <input type="text" name="class_name"
+                   placeholder="Class 1" required>
+        </p>
+        <p>
+            <label>Section:</label>
+            <input type="text" name="section"
+                   placeholder="A" required>
+        </p>
+        <p>
+            <label>Room Number:</label>
+            <input type="text" name="room_number"
+                   placeholder="101" required>
+        </p>
+        <button type="submit">Add Class</button>
+    </form>
+
+    <h2>All Classes</h2>
+
+    <table border="1" cellpadding="10">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Class</th>
+                <th>Section</th>
+                <th>Room</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{range .}}
+            <tr>
+                <td>{{.ID}}</td>
+                <td>{{.ClassName}}</td>
+                <td>{{.Section}}</td>
+                <td>{{.RoomNumber}}</td>
+                <td>
+                    <a href="/admin/classes/edit-page?id={{.ID}}">Edit</a>
+
+                    <form action="/admin/classes/delete" method="POST"
+                          style="display:inline"
+                          onsubmit="return confirm('Delete this class?')">
+                        <input type="hidden" name="id" value="{{.ID}}">
+                        <button type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {{else}}
+            <tr>
+                <td colspan="5">No classes added yet.</td>
+            </tr>
+            {{end}}
+        </tbody>
+    </table>
+</body>
+</html>
